@@ -4,7 +4,7 @@ import 'package:portfolio/core/theme/app_colors.dart';
 import 'package:portfolio/core/theme/app_text_style.dart';
 import 'package:portfolio/core/utilities/launcher.dart';
 import 'package:portfolio/widgets/section_block.dart';
-import 'package:url_launcher/url_launcher.dart';
+
 
 class LetsTalk extends StatelessWidget {
   const LetsTalk({super.key});
@@ -49,7 +49,9 @@ class LetsTalk extends StatelessWidget {
           _talks(() {
             openLink(context, AppLinks.github);
           }, 'GitHub'),
+         
         ],
+      
       ),
     );
   }

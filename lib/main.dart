@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/app_shell.dart';
 import 'package:portfolio/core/theme/app_colors.dart';
 import 'package:portfolio/core/theme/app_theme.dart';
 import 'package:portfolio/features/home/hero_screen.dart';
@@ -17,20 +18,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme, home: HeroScreen());
-  }
-}
-
-class Home extends StatelessWidget {
-  const Home({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: Column(
-      children: [
-        AppPill(text: 'App pill',borderColor: AppColors.ink,),
-        Stiker(text: 'OPEN TO WORK')
-      ],
-    ));
+      theme: AppTheme.theme, home: AppShell());
   }
 }

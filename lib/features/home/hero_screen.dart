@@ -16,21 +16,41 @@ class HeroScreen extends StatefulWidget {
 }
 
 class _HeroScreenState extends State<HeroScreen> {
+  final ScrollController _scrollController = ScrollController();
+
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+  @override void initState() {
+    super.initState();
+    _scrollController.addListener(
+      (){
+        final heroHeight=MediaQuery.of(context).size.height;
+      _scrollController.offset>heroHeight-100;
+      }
+     )
+  }
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10.0),
-          child: Column(
-            children: [
-              HeroSection(),
-              AboutSection(),
-              FeatureProject(),
-              ToolKit(),
-              LetsTalk(),
-            
-            ],
+    return SafeArea(
+      child: Scaffold(
+        body: SingleChildScrollView(
+          controller: _scrollController,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10.0),
+            child: Column(
+              children: [
+                HeroSection(),
+                AboutSection(),
+                FeatureProject(),
+                ToolKit(),
+                LetsTalk(),
+                SizedBox(height: 70),
+              ],
+            ),
           ),
         ),
       ),
@@ -55,8 +75,8 @@ class HeroSection extends StatelessWidget {
             right: 0,
             child: Center(
               child: Container(
-                height: 300,
-                width: 300,
+                height: 350,
+                width: 350,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.lime,
@@ -68,15 +88,11 @@ class HeroSection extends StatelessWidget {
             bottom: 0,
             left: 0,
             right: 0,
-            child: Image.asset(
-              'assets/images/boy.png',
-              height: 550,
-              fit: BoxFit.contain,
-            ),
+            child: Image.asset('assets/images/boy.png'),
           ),
           Positioned(
             child: Padding(
-              padding: const EdgeInsets.only(top: 7.0),
+              padding: const EdgeInsets.only(top: 17.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -88,7 +104,7 @@ class HeroSection extends StatelessWidget {
             ),
           ),
           Positioned(
-            top: 40,
+            top: 60,
             left: 10,
             child: Padding(
               padding: const EdgeInsets.all(8.0),
@@ -97,11 +113,15 @@ class HeroSection extends StatelessWidget {
                 children: [
                   Text(
                     'RAJ',
-                    style: AppTextStyle.display.copyWith(color: AppColors.cream),
+                    style: AppTextStyle.display.copyWith(
+                      color: AppColors.cream,
+                    ),
                   ),
                   Text(
                     'SINGH',
-                    style: AppTextStyle.display.copyWith(color: AppColors.cream),
+                    style: AppTextStyle.display.copyWith(
+                      color: AppColors.cream,
+                    ),
                   ),
                   Text(
                     'Flutter Developer · Bhiwandi, Thane.',

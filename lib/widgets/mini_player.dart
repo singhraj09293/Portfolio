@@ -17,8 +17,8 @@ class MiniPlayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56,
-      decoration: ShapeDecoration(color: AppColors.ink, shape: StadiumBorder()),
+      height: 65,
+      decoration: ShapeDecoration(color: AppColors.ink, shape: StadiumBorder(side: BorderSide(color: AppColors.cream,width: 1))),
       child: Row(
         children: [
           IconButton(

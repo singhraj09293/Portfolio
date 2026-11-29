@@ -20,6 +20,7 @@ class ToolKit extends StatelessWidget {
       'GitHub',
     ];
     return SectionBlock(
+      padding: EdgeInsets.all(20),
       color: AppColors.lime,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

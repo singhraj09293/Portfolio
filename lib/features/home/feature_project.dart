@@ -20,7 +20,7 @@ class FeatureProject extends StatelessWidget {
       'assets/images/scorekar_Img/s6.jpg',
     ];
     return SectionBlock(
-      padding: EdgeInsets.symmetric(vertical: 20,horizontal: 10),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 10),
       color: AppColors.orange,
       child: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -99,7 +99,10 @@ class FeatureProject extends StatelessWidget {
                             horizontal: 20,
                           ),
                           decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.ink, width: 1.5),
+                            border: Border.all(
+                              color: AppColors.ink,
+                              width: 1.5,
+                            ),
                             borderRadius: BorderRadius.circular(15),
                             color: AppColors.cream,
                           ),
@@ -116,7 +119,10 @@ class FeatureProject extends StatelessWidget {
                             horizontal: 20,
                           ),
                           decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.ink, width: 1.5),
+                            border: Border.all(
+                              color: AppColors.ink,
+                              width: 1.5,
+                            ),
                             borderRadius: BorderRadius.circular(15),
                             color: AppColors.cream,
                           ),
@@ -135,10 +141,10 @@ class FeatureProject extends StatelessWidget {
                       children: [
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            fixedSize: Size(180, 50),
+                           
                           ),
-                          onPressed: ()async {
-                             final url = Uri.parse(AppLinks.apk);
+                          onPressed: () async {
+                            final url = Uri.parse(AppLinks.apk);
                             await launchUrl(
                               url,
                               mode: LaunchMode.externalApplication,
@@ -155,7 +161,7 @@ class FeatureProject extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             side: BorderSide(color: AppColors.ink),
                             backgroundColor: AppColors.cream,
-                            fixedSize: Size(180, 50),
+                          
                           ),
                           onPressed: () async {
                             final url = Uri.parse(AppLinks.repo);

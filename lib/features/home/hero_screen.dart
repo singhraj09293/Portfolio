@@ -21,8 +21,17 @@ class _HeroScreenState extends State<HeroScreen> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(children: [HeroSection(),AboutSection(),FeatureProject(),ToolKit(),LetsTalk()]),
+          padding: const EdgeInsets.symmetric(vertical: 10.0),
+          child: Column(
+            children: [
+              HeroSection(),
+              AboutSection(),
+              FeatureProject(),
+              ToolKit(),
+              LetsTalk(),
+            
+            ],
+          ),
         ),
       ),
     );
@@ -46,8 +55,8 @@ class HeroSection extends StatelessWidget {
             right: 0,
             child: Center(
               child: Container(
-                height: 340,
-                width: 340,
+                height: 300,
+                width: 300,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: AppColors.lime,
@@ -55,36 +64,51 @@ class HeroSection extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(bottom: 0, child: Image.asset('assets/images/boy.png')),
           Positioned(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AppPill(text: 'DEVCARD FM', borderColor: AppColors.ink),
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Image.asset(
+              'assets/images/boy.png',
+              height: 550,
+              fit: BoxFit.contain,
+            ),
+          ),
+          Positioned(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 7.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AppPill(text: 'DEVCARD FM', borderColor: AppColors.ink),
 
-                Stiker(text: 'OPEN TO INTERN 2027', angle: 2),
-              ],
+                  Stiker(text: 'OPEN TO INTERN 2027', angle: 2),
+                ],
+              ),
             ),
           ),
           Positioned(
             top: 40,
             left: 10,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'RAJ',
-                  style: AppTextStyle.display.copyWith(color: AppColors.cream),
-                ),
-                Text(
-                  'SINGH',
-                  style: AppTextStyle.display.copyWith(color: AppColors.cream),
-                ),
-                Text(
-                  'Flutter Developer · Bhiwandi,Thane',
-                  style: AppTextStyle.body.copyWith(color: AppColors.cream),
-                ),
-              ],
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'RAJ',
+                    style: AppTextStyle.display.copyWith(color: AppColors.cream),
+                  ),
+                  Text(
+                    'SINGH',
+                    style: AppTextStyle.display.copyWith(color: AppColors.cream),
+                  ),
+                  Text(
+                    'Flutter Developer · Bhiwandi, Thane.',
+                    style: AppTextStyle.body.copyWith(color: AppColors.cream),
+                  ),
+                ],
+              ),
             ),
           ),
           Positioned(

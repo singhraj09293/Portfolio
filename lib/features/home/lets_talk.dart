@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio/core/constant/app_links.dart';
 import 'package:portfolio/core/theme/app_colors.dart';
 import 'package:portfolio/core/theme/app_text_style.dart';
+import 'package:portfolio/core/utilities/launcher.dart';
 import 'package:portfolio/widgets/section_block.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LetsTalk extends StatelessWidget {
   const LetsTalk({super.key});
@@ -31,13 +34,21 @@ class LetsTalk extends StatelessWidget {
             ],
           ),
           SizedBox(height: 20),
-          _talks(() {}, 'Resume(PDF)'),
+          _talks(() {
+            openLink(context, AppLinks.resume);
+          }, 'Resume(PDF)'),
           SizedBox(height: 10),
-          _talks(() {}, 'Email'),
+          _talks(() {
+            openLink(context, AppLinks.email as String);
+          }, 'Email'),
           SizedBox(height: 10),
-          _talks(() {}, 'LinkedIn'),
+          _talks(() {
+            openLink(context, AppLinks.linkedIn);
+          }, 'LinkedIn'),
           SizedBox(height: 10),
-          _talks(() {}, 'GitHub'),
+          _talks(() {
+            openLink(context, AppLinks.github);
+          }, 'GitHub'),
         ],
       ),
     );

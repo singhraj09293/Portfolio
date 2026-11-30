@@ -158,10 +158,11 @@ class FeatureProject extends StatelessWidget {
                           ),
                         ),
                         ElevatedButton(
+                          
                           style: ElevatedButton.styleFrom(
                             side: BorderSide(color: AppColors.ink),
                             backgroundColor: AppColors.cream,
-                          
+                            
                           ),
                           onPressed: () async {
                             final url = Uri.parse(AppLinks.repo);

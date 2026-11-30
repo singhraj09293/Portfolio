@@ -10,5 +10,5 @@ class AppLinks {
     query: 'subject=${Uri.encodeComponent("Hello Raj, saw your portfolio")}',
   );
   static const github = 'https://github.com/singhraj09293';
-  static const linkedIn = 'linkedin.com/in/raj-singh-928a79381';
+  static const linkedIn = 'https://www.linkedin.com/in/raj-singh-928a79381';
 }

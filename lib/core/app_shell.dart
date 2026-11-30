@@ -13,9 +13,11 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int currentIndex = 0;
   final PageController _controller = PageController();
+  final ValueNotifier<bool> showPill = ValueNotifier(false);
   @override
   void dispose() {
     _controller.dispose();
+    showPill.dispose();
     super.dispose();
   }
 
@@ -26,16 +28,43 @@ class _AppShellState extends State<AppShell> {
         children: [
           PageView(
             controller: _controller,
-            children: [HeroScreen(), WorkScreen()],
+            onPageChanged: (i) => setState(() {
+              currentIndex = i;
+            }),
+            children: [
+              HeroScreen(showPills: showPill),
+              WorkScreen(),
+            ],
           ),
           Positioned(
             bottom: 16,
             left: 24,
             right: 24,
-            child: MiniPlayer(
-              title: 'Now Playing',
-              onPrevious: () {},
-              onNext: () {},
+            child: ValueListenableBuilder<bool>(
+              valueListenable: showPill,
+              builder: (BuildContext context, visible, child) {
+                return AnimatedOpacity(
+                  opacity: visible || currentIndex != 0 ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: child,
+                );
+              },
+              child: MiniPlayer(
+                title: 'Now Playing',
+                onPrevious: () {
+                  _controller.previousPage(
+                    duration: Duration(milliseconds: 300),
+                    curve: Curves.easeOut,
+                  );
+                },
+                onNext: () {
+                  print('tapped');
+                  _controller.nextPage(
+                    duration: Duration(milliseconds: 300),
+                    curve: Curves.easeOut,
+                  );
+                },
+              ),
             ),
           ),
         ],

@@ -9,7 +9,8 @@ import 'package:portfolio/widgets/app_pill.dart';
 import 'package:portfolio/widgets/stiker.dart';
 
 class HeroScreen extends StatefulWidget {
-  const HeroScreen({super.key});
+  final ValueNotifier<bool> showPills;
+  const HeroScreen({super.key, required this.showPills});
 
   @override
   State<HeroScreen> createState() => _HeroScreenState();
@@ -18,21 +19,21 @@ class HeroScreen extends StatefulWidget {
 class _HeroScreenState extends State<HeroScreen> {
   final ScrollController _scrollController = ScrollController();
 
-
   @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
   }
-  @override void initState() {
+
+  @override
+  void initState() {
     super.initState();
-    _scrollController.addListener(
-      (){
-        final heroHeight=MediaQuery.of(context).size.height;
-      _scrollController.offset>heroHeight-100;
-      }
-     )
+    _scrollController.addListener(() {
+      final heroHeight = MediaQuery.of(context).size.height;
+      widget.showPills.value = _scrollController.offset > heroHeight - 100;
+    });
   }
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -92,7 +93,7 @@ class HeroSection extends StatelessWidget {
           ),
           Positioned(
             child: Padding(
-              padding: const EdgeInsets.only(top: 17.0),
+              padding: const EdgeInsets.symmetric(vertical: 17.0,horizontal: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

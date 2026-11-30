@@ -24,9 +24,7 @@ class MiniPlayer extends StatelessWidget {
           IconButton(
             icon: Icon(Icons.chevron_left),
             color: AppColors.cream,
-            onPressed: () {
-              onPrevious;
-            },
+            onPressed:onPrevious
           ),
           Expanded(
             child: Center(
@@ -37,7 +35,7 @@ class MiniPlayer extends StatelessWidget {
             ),
           ),
           IconButton(
-            onPressed: () => onNext,
+            onPressed:onNext,
             icon: Icon(Icons.chevron_right),
             color: AppColors.cream,
           ),

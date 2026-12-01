@@ -14,6 +14,7 @@ class _AppShellState extends State<AppShell> {
   int currentIndex = 0;
   final PageController _controller = PageController();
   final ValueNotifier<bool> showPill = ValueNotifier(false);
+  final screens = ['Now Playing', 'TrackList'];
   @override
   void dispose() {
     _controller.dispose();
@@ -50,7 +51,7 @@ class _AppShellState extends State<AppShell> {
                 );
               },
               child: MiniPlayer(
-                title: 'Now Playing',
+                title: screens[currentIndex],
                 onPrevious: () {
                   _controller.previousPage(
                     duration: Duration(milliseconds: 300),
@@ -58,7 +59,7 @@ class _AppShellState extends State<AppShell> {
                   );
                 },
                 onNext: () {
-                  print('tapped');
+                 
                   _controller.nextPage(
                     duration: Duration(milliseconds: 300),
                     curve: Curves.easeOut,

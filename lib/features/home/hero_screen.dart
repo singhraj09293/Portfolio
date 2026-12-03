@@ -45,6 +45,7 @@ class _HeroScreenState extends State<HeroScreen> {
             child: Column(
               children: [
                 HeroSection(),
+               
                 AboutSection(),
                 FeatureProject(),
                 ToolKit(),
@@ -93,7 +94,10 @@ class HeroSection extends StatelessWidget {
           ),
           Positioned(
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 17.0,horizontal: 10),
+              padding: const EdgeInsets.symmetric(
+                vertical: 17.0,
+                horizontal: 10,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

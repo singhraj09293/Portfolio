@@ -86,6 +86,8 @@ class _WorkScreenState extends State<WorkScreen> {
                     textColor: _textOn(badgeColors[i % badgeColors.length]),
                     index: i + 1,
                   ),
+                  SizedBox(height: 5,),
+                  Text('Tap a track to open the album',style:AppTextStyle.label,),
                 SizedBox(height: 60),
               ],
             ),
